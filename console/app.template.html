@@ -93,7 +93,7 @@ button,input,textarea,select{font-family:inherit;color:inherit}
 
 .tag{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:9.5px;
   padding:2px 7px;border-radius:4px;letter-spacing:.05em;border:1px solid transparent;white-space:nowrap}
-.t-crit{color:#ff9377;background:var(--crit-w);border-color:rgba(231,59,13,.35)}
+.t-crit{color:#b42318;background:var(--crit-w);border-color:rgba(231,59,13,.35)}
 .t-high{color:#ec8f74;background:var(--high-w);border-color:rgba(193,56,26,.35)}
 .t-med{color:var(--gold);background:var(--med-w);border-color:rgba(251,200,86,.3)}
 .t-low{color:#a7c290;background:var(--low-w);border-color:rgba(127,158,106,.3)}
@@ -161,7 +161,7 @@ textarea.paste::placeholder{color:#4a524d}
 .ledger .lname{flex:none;width:168px;color:#d7ded9}
 .ledger .ldet{flex:1;color:var(--faint);font-size:11.5px;min-width:0}
 .ledger .ldelta{font-family:'JetBrains Mono',monospace;font-size:12px;flex:none;width:44px;text-align:right}
-.pos{color:#ff9377}.neg{color:var(--moss)}
+.pos{color:#b42318}.neg{color:var(--moss)}
 
 /* bars */
 .bar{height:5px;background:#222826;border-radius:4px;overflow:hidden;margin-top:5px}
@@ -197,7 +197,7 @@ textarea.paste::placeholder{color:#4a524d}
 .expr-in:focus{border-color:rgba(74,222,128,.55)}
 .expr-in.bad{border-color:var(--crit)}
 .parse-msg{font-family:'JetBrains Mono',monospace;font-size:10.5px;margin-top:5px}
-.parse-ok{color:var(--moss)}.parse-bad{color:#ff9377}
+.parse-ok{color:var(--moss)}.parse-bad{color:#b42318}
 .sw{width:32px;height:18px;border-radius:20px;background:#222826;border:1px solid var(--line);position:relative;cursor:pointer;flex:none;transition:.18s}
 .sw::after{content:"";position:absolute;top:1.5px;left:1.5px;width:13px;height:13px;border-radius:50%;background:#59635d;transition:.18s}
 .sw.on{background:rgba(127,158,106,.22);border-color:rgba(127,158,106,.5)}
@@ -285,7 +285,24 @@ textarea.paste::placeholder{color:#4a524d}
 <div class="fly" id="fly"></div>
 <div class="toasts" id="toasts"></div>
 
-<style>/*__CASES_CSS__*/</style>
+<style>/*__CASES_CSS__*/
+
+/* Atlas UI — compact, light analyst workspace */
+:root{color-scheme:light;--void:#edf1f7;--bg:#f1f5f9;--surface:#fff;--panel:#fff;--panel2:#f7f9fc;--raise:#e9eff6;--line:#d4deea;--line-soft:#e0e7ef;--ink:#172b44;--dim:#445b73;--faint:#586e86;--ghost:#63778c;--lava:#087e85;--hot:#08777d;--gold:#946200;--moss:#31754b;--ash:#42658f;--crit:#b42318;--high:#b54708;--med:#946200;--low:#31754b;--crit-w:#fef0ef;--high-w:#fff4e7;--med-w:#fff7df;--low-w:#eaf6ed;--glow:none;--r:12px}
+body{margin:0;background:radial-gradient(ellipse at 95% 0,#e3eff4 0,transparent 42%),var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
+h1,h2,h3,h4,.mt-v{color:var(--ink);font-family:inherit}
+.app{grid-template-columns:220px minmax(0,1fr)}.side{background:#18324c;border-color:#28435d;color:#e6eef7}.brand{padding:20px 15px;border-color:#314b64}.brand-n{color:#fff;font-size:16px;letter-spacing:.045em}.brand-s,.nav-g{color:#abc0d4}.nav{padding:12px 10px}.nav-i{padding:10px 9px;border-radius:8px;font-size:13px;color:#c8d8e7}.nav-i:hover{background:#284762;color:white}.nav-i.on{background:#31546c;color:white}.nav-i.on:before{background:#5de0d0;left:-10px}.nav-i.on svg,.nav-c.hot{color:#7be7da}.nav-c,.store-pill{color:#b8cbe0}.side-f{border-color:#314b64}
+.top{background:rgba(255,255,255,.94);border-color:var(--line);padding:13px 24px;box-shadow:0 2px 10px #17334b08}.top h1{font-size:19px;letter-spacing:-.025em}.top .sub{font-size:12px;color:var(--faint)}.top>a{order:2;color:var(--hot)!important;text-decoration:none;font-size:12px;font-weight:650;border:1px solid var(--line);border-radius:8px;padding:8px 10px!important}.canvas{padding:22px 24px 42px;max-width:1700px;width:100%;margin:auto auto 0}.grid,.ing{gap:14px}.grid{margin-bottom:14px}.ing{grid-template-columns:minmax(0,1fr) minmax(270px,32%)}.pan,.strip{background:#fff;border:1px solid var(--line);box-shadow:0 3px 12px #18324c07}.pan-h{padding:13px 16px;background:#f9fbfd;border-radius:12px 12px 0 0}.pan-h h3{font-size:14px;color:var(--ink)}.pan-b{padding:16px}.hint{font-size:11px;letter-spacing:.025em;color:var(--faint)}
+.btn,.chip{background:#fff;color:var(--ink);border:1px solid #ccd9e7;border-radius:8px;padding:8px 13px;font-weight:600;min-height:34px}.btn:hover,.chip:hover{background:#edf6f8;color:#075e65;border-color:#83b9c1}.btn.pri,.btn.pri:hover{background:#08777d;border-color:#08777d;color:white;box-shadow:0 2px 7px #08777d20}.btn.danger{color:#b42318;border-color:#e9b0ab}.chip.on,.seg b.on{color:#075e65;background:#d9f0ef;border-color:#8ac5c4}.seg{background:#f1f5f9;border-color:var(--line)}.seg b{padding:8px 12px}.seg b:hover{background:#e3eef5;color:var(--ink)}.tag{font-size:10px;padding:4px 8px;border-radius:6px}.t-crit,.t-high,.pos,.parse-bad{color:#b42318}.t-low{color:#246b3f}.t-mut{background:#edf2f6;color:#52687e}.t-ash{color:#315780;background:#eaf1fa}
+thead th{background:#f0f4f8;color:#445b73;font-size:10px;padding:11px 13px}tbody td{padding:10px 13px;font-size:13px}tbody tr:hover{background:#edf6f8}.rb u,.bar{background:#e2e8f0}.rb b,.val{color:#164d67}.strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:0}.mt{padding:14px 15px}.mt-l{font-size:10px;color:var(--faint)}.mt-v{font-size:27px;letter-spacing:-.045em}.mt-s{color:var(--faint);font-size:10px;overflow-wrap:anywhere}.empty{padding:40px 18px;color:var(--faint)}.empty h4{color:var(--ink);font-size:17px}.empty svg{stroke:#64859d}
+textarea.paste,.expr-in,.term,.kv div{background:#f7f9fc;border:1px solid var(--line);color:var(--ink);border-radius:9px}textarea.paste{min-height:250px;font-size:13px}textarea.paste::placeholder{color:#657b90}.drop{border-color:#9bb5c9;background:#f5fafc;color:#365970;border-radius:9px;padding:18px}.drop:hover,.drop.over{background:#e8f5f7;color:#075e65}.kv b,.ledger .lname,.brow .bl,.rule-name,.tcell .tid,.lname2,.mini-doc,.note{color:var(--ink)}.ledger .lr.total,.mini-doc code,.note{background:#eef5f9;color:#244e63}.mcol h4{color:var(--faint)}.rule-card,.tcell{background:#f9fbfd}.gwrap{background-color:#172b44}.gwrap .glab,.gwrap .gsub{fill:#b6cbdc}.gwrap .gname{fill:#f5f9fd}.gwrap .gedge{stroke:#67819a}.gwrap .gedge.lit{stroke:#5de0d0}.fly,.fly-h{background:#fff;color:var(--ink);border-color:var(--line)}.fly{box-shadow:-12px 0 45px #18324c25}.fly-x,.toast{background:#f7f9fc;color:var(--ink);border-color:var(--line)}.toast{border-left-color:var(--hot);box-shadow:0 10px 24px #18324c25}.gauge b{color:var(--ink)}.term .tl{border-color:var(--line-soft)}.term .tl b{color:var(--faint)}
+.case-banner{background:linear-gradient(110deg,#edf7fa,#f7fafc);border-color:#cadfe6;padding:20px 24px}.case-banner h2{color:var(--ink)}.case-banner p,.case-actions #caseStatus,.case-list-panel>label,.case-form label,.case-note,.case-muted,.case-item span{color:var(--faint)}.case-banner .eyebrow{color:#08777d}.case-radar{background:#e5f5f4;color:#075e65;border-color:#80bdbb}.case-item,.case-list-panel input,.case-list-panel select,.case-form input,.case-form select,.case-note textarea,.case-actions input,.case-actions select{background:#f7f9fc;color:var(--ink);border-color:var(--line)}.case-item.selected{background:#e1f3f2;border-color:#66a9ad}.case-editor h3{color:var(--ink)}.case-link,.case-task{border-color:var(--line)}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #147d9c;outline-offset:3px}.nav-i:focus-visible{outline-color:#7be7da}::-webkit-scrollbar-thumb{background:#b4c4d2;border-color:transparent}::selection{background:#c5e9e6;color:#17324a}
+@media(max-width:1150px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.mt{border-bottom:1px solid var(--line-soft)}}
+@media(max-width:1000px){.ing{grid-template-columns:1fr}}
+@media(max-width:900px){.app{grid-template-columns:58px minmax(0,1fr)}.side .brand{padding:14px 9px}.nav{padding:9px 5px}.nav-i{padding:11px 5px}.top{padding:12px}.canvas{padding:14px 12px 30px}}
+@media(max-width:560px){.strip,.strip[style]{grid-template-columns:repeat(2,minmax(0,1fr))!important}.top-r{margin-left:0;flex-wrap:wrap}.mt{padding:10px}.mt-v{font-size:23px}.pan-b{padding:12px}.ledger .lname{width:95px}.gwrap svg{height:320px}.case-banner{padding:15px}.btn{padding:8px 10px}}
+</style>
 <script>/*__CASES__*/</script>
 <script>/*__ENGINE__*/</script>
 <script>
@@ -586,7 +603,7 @@ V.overview=()=>{
   </div>
   ${topTld.length?`<div class="pan"><div class="pan-h"><h3>TLD spread</h3><span class="hint">ABUSE WEIGHTING APPLIED AT SCORE TIME</span></div><div class="pan-b">
     <div class="chips">${topTld.map(([t,n])=>{const w=S.TLD_RISK[t]!=null?S.TLD_RISK[t]:0.4;
-      return `<span class="chip">.${t} <b class="mono" style="color:${w>=.7?'#ff9377':w>=.5?'var(--gold)':'var(--moss)'}">${n} · w${w}</b></span>`;}).join('')}</div>
+      return `<span class="chip">.${t} <b class="mono" style="color:${w>=.7?'#b42318':w>=.5?'var(--gold)':'var(--moss)'}">${n} · w${w}</b></span>`;}).join('')}</div>
   </div></div>`:''}`;
 };
 
@@ -597,7 +614,7 @@ function histogram(){
   return '<div style="display:flex;align-items:flex-end;gap:5px;height:150px">'+buckets.map((n,i)=>{
     const h=Math.round(n/max*128), c=i>=8?'#e73b0d':i>=6?'#c1381a':i>=4?'#fbc856':'#7f9e6a';
     return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px" title="${n} indicator(s) scoring ${i*10}-${i*10+9}">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:${n?'#bfa79f':'#5c4239'}">${n||''}</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:${n?'#445b73':'#63778c'}">${n||''}</div>
       <div style="width:100%;height:${h}px;background:${c};border-radius:2px 2px 0 0;opacity:${n?1:.18};min-height:2px"></div>
       <div style="font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#8b6a61">${i*10}</div></div>`;
   }).join('')+'</div>';
@@ -721,9 +738,9 @@ V.telemetry=()=>{
     <div>
       <div class="pan"><div class="pan-h"><h3>Findings</h3></div><div class="pan-b">
         ${a.bruteForce.length?a.bruteForce.map(b=>`<div class="note" style="margin-bottom:8px">
-          <b class="mono" style="color:#ff9377">${esc(b.ip)}</b> — ${b.count} failed authentications${b.windowMs?' inside a 4-minute window':''}.</div>`).join(''):''}
+          <b class="mono" style="color:#b42318">${esc(b.ip)}</b> — ${b.count} failed authentications${b.windowMs?' inside a 4-minute window':''}.</div>`).join(''):''}
         ${a.transfers.length?a.transfers.slice(0,4).map(t=>`<div class="note" style="margin-bottom:8px">
-          ${S.formatBytes(t.bytesOut)} to <b class="mono" style="color:#ff9377">${esc(t.dst||'unknown')}</b> — z-score ${t.z} against this dataset.</div>`).join(''):''}
+          ${S.formatBytes(t.bytesOut)} to <b class="mono" style="color:#b42318">${esc(t.dst||'unknown')}</b> — z-score ${t.z} against this dataset.</div>`).join(''):''}
         ${(!a.bruteForce.length&&!a.transfers.length)?noneYet('No behavioural findings in this dataset.'):''}
       </div></div>
       <div style="height:12px"></div>
@@ -737,7 +754,7 @@ V.telemetry=()=>{
            ['Std deviation',S.formatBytes(a.stats.bytesStdDev||0)],['Distinct destinations',fmt(Object.keys(a.hosts).length)],
            ['Single-sighting destinations',fmt(a.rareDest.length)]].map(r=>
           `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line-soft);font-size:12px">
-           <span style="color:var(--faint)">${r[0]}</span><span class="mono" style="color:#e8d2c9">${r[1]}</span></div>`).join('')}
+           <span style="color:var(--faint)">${r[0]}</span><span class="mono" style="color:var(--ink)">${r[1]}</span></div>`).join('')}
       </div></div>
     </div></div>`;
 };
@@ -772,7 +789,7 @@ V.rules=()=>`
     <div>
       <div class="pan" style="margin-bottom:12px"><div class="pan-h"><h3>Add a rule</h3><span class="hint">PARSED LIVE</span></div>
         <div class="pan-b">
-          <input class="expr-in" id="newName" placeholder="Rule name" style="margin-bottom:8px;color:#eeddd5">
+          <input class="expr-in" id="newName" placeholder="Rule name" style="margin-bottom:8px;color:var(--ink)">
           <input class="expr-in" id="newExpr" placeholder='e.g. dga > 0.55 and type == "domain"'>
           <div class="parse-msg" id="parseMsg">Fields: type, value, host, risk, confidence, dga, entropy, tld, tld_risk, phish_words, homograph_flags, subdomain_depth, scheme, ip_host, risky_extension, nonstandard_port, has_credentials, cve_age, length</div>
           <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
@@ -791,14 +808,14 @@ V.rules=()=>`
               <span class="tag t-mut">${esc(r.technique)}</span>
               <span class="tag ${hits?'t-gold':'t-mut'}">${hits} hit${hits===1?'':'s'}</span>
               <span class="sw ${r.enabled?'on':''}" data-rule="${i}"></span></div>
-            <div class="mono" style="font-size:11.5px;color:#f0b79c">${esc(r.expr)}</div>
+            <div class="mono" style="font-size:11.5px;color:#b42318">${esc(r.expr)}</div>
             <div class="hint" style="margin-top:5px">${r.id}${r.custom?' · added by you <b class="btn sm" data-delrule="'+i+'" style="cursor:pointer;padding:1px 6px">remove</b>':''}</div>
           </div>`;}).join('')}</div></div>
     </div>
     <div class="pan"><div class="pan-h"><h3>Expression language</h3></div><div class="pan-b mini-doc">
       <p>Rules are tokenised and parsed by a hand-written recursive-descent parser. There is no <code>eval</code> and no <code>new Function</code> anywhere in the engine — a unit test asserts this.</p>
-      <p><b style="color:#e0c7bd">Operators</b><br><code>&gt; &lt; &gt;= &lt;= == !=</code> comparison, <code>=~</code> regex match, <code>and or not</code>, parentheses.</p>
-      <p><b style="color:#e0c7bd">Examples</b><br>
+      <p><b style="color:var(--ink)">Operators</b><br><code>&gt; &lt; &gt;= &lt;= == !=</code> comparison, <code>=~</code> regex match, <code>and or not</code>, parentheses.</p>
+      <p><b style="color:var(--ink)">Examples</b><br>
       <code>dga &gt; 0.6 and tld_risk &gt; 0.5</code><br>
       <code>value =~ /login|verify/ and type == "domain"</code><br>
       <code>risky_extension and scheme == "http"</code><br>
@@ -844,11 +861,11 @@ V.workspace=()=>`
     </div></div>
     <div class="pan"><div class="pan-h"><h3>How scoring works</h3></div><div class="pan-b mini-doc">
       <p>Every score starts from a source baseline (<code>analyst 35</code>, <code>report 38</code>, <code>community feed 42</code>, <code>high-confidence feed 55</code>) and moves only by named factors.</p>
-      <p><b style="color:#e0c7bd">Domain and URL factors</b><br>
+      <p><b style="color:var(--ink)">Domain and URL factors</b><br>
       TLD abuse weight × 40 · DGA classifier × 34 · credential vocabulary up to +16 · homograph +18 · deep nesting +6 ·
       executable extension +15 · bare-IP host +12 · embedded credentials +14 · non-standard port +7 · cleartext +4.</p>
-      <p><b style="color:#e0c7bd">Reductions</b><br>Non-routable address −30 · weak hash algorithm −6 · implausible CVE year −25.</p>
-      <p><b style="color:#e0c7bd">Confidence</b> counts agreeing factors, then halves every 30 days without a fresh sighting.</p>
+      <p><b style="color:var(--ink)">Reductions</b><br>Non-routable address −30 · weak hash algorithm −6 · implausible CVE year −25.</p>
+      <p><b style="color:var(--ink)">Confidence</b> counts agreeing factors, then halves every 30 days without a fresh sighting.</p>
       <p>Bands: <b style="color:#e73b0d">critical ≥ 85</b>, <b style="color:#c1381a">high ≥ 65</b>, <b style="color:var(--gold)">medium ≥ 40</b>, <b style="color:var(--moss)">low below 40</b>.</p>
     </div></div>
   </div>
@@ -882,7 +899,7 @@ function openIoc(key){
          <circle id="arc" cx="39" cy="39" r="30" fill="none" stroke="${SEVC[i.severity]}" stroke-width="6" stroke-linecap="round"
            stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b>${i.risk}</b></div>
        <div><div class="hint" style="letter-spacing:.1em">COMPOSITE RISK</div>
-         <div style="font-size:12.5px;color:#c8ab9f;margin-top:3px">Confidence ${S.decayConfidence(i.confidence,i.lastSeen,Date.now())}% after decay (${i.confidence}% at last sighting)</div>
+         <div style="font-size:12.5px;color:var(--ink);margin-top:3px">Confidence ${S.decayConfidence(i.confidence,i.lastSeen,Date.now())}% after decay (${i.confidence}% at last sighting)</div>
          <div class="hint" style="margin-top:4px">first seen ${rel(i.firstSeen)} · last ${rel(i.lastSeen)}</div></div>
      </div>
      <div class="sech">SCORE LEDGER — EVERY POINT ACCOUNTED FOR</div>
