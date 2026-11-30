@@ -32,4 +32,50 @@ await p.locator('#mailClient').fill('test-client.apps.googleusercontent.com');aw
 await p.locator('.nav-summary').filter({hasText:'Tools'}).click();await p.locator('[data-v="quick"]').click();await p.locator('#quickExample').click();assert.match(await p.locator('#quickResult').innerText(),/Reply-To domains differ/);assert.match(await p.locator('#quickResult').innerText(),/IP-literal host/);let quickdl=p.waitForEvent('download');await p.locator('#quickReport').click();assert.equal((await quickdl).suggestedFilename(),'skyrecon-content-review.txt');await p.locator('#hashFile').setInputFiles({name:'abc.txt',mimeType:'text/plain',buffer:Buffer.from('abc')});await p.locator('#hashExpected').fill('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');await p.locator('#hashRun').click();await p.locator('#hashResult').filter({hasText:'MATCH — identical hash'}).waitFor();await p.locator('#quickClear').click();assert.equal(await p.locator('#quickResult').innerText(),'');
 for(const width of [1440,768,390,320]){await p.setViewportSize({width,height:844});for(const v of ['ingest','overview','indicators','alerts','cases','mail']){await p.locator('[data-v="'+v+'"]').click();const over=await p.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,items:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+2&&!e.closest('.fly,.tw,.toasts,.nav-pop');}).slice(0,8).map(e=>[e.tagName,String(e.className),Math.round(e.getBoundingClientRect().right)])}));assert.ok(over.scroll<=width+2,'Overflow '+v+' at '+width+': '+JSON.stringify(over));}}
 assert.deepEqual(errors,[],'Unexpected page errors');await p.setViewportSize({width:390,height:844});await p.waitForTimeout(200);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'Mobile horizontal overflow');console.log('V2 workflow, exports, reload behavior and mobile checks passed.');
+
+ // Separate authenticated API UI, with synthetic credentials and intercepted network.
+ const apiContext=await browser.newContext({viewport:{width:1440,height:900}});
+ const apiPage=await apiContext.newPage();
+ const backendErrors=[];apiPage.on('pageerror',e=>backendErrors.push(e.message));
+ await apiPage.route('**/static/**',async route=>{
+   const file=new URL(route.request().url()).pathname;
+   if(file==='/static/app.js'||file==='/static/app.css'){
+     await route.fulfill({path:path.join(root,'app',file.slice(1)),contentType:file.endsWith('.js')?'application/javascript':'text/css'});
+   }else await route.abort();
+ });
+ let releaseSlow,markSlow;
+ const slowGate=new Promise(resolve=>{releaseSlow=resolve;});
+ const slowStarted=new Promise(resolve=>{markSlow=resolve;});
+ await apiPage.route('**/api/**',async route=>{
+   const u=new URL(route.request().url());let result;
+   if(u.pathname==='/api/auth/login')result={access_token:'synthetic-access',refresh_token:'synthetic-refresh',role:'analyst'};
+   else if(u.pathname==='/api/auth/me')result={email:'test@example.invalid',role:'analyst'};
+   else if(u.pathname==='/api/stats')result={indicators:0,alerts_open:0,events_24h:0,rules_enabled:0,alerts_total:0,by_severity:{},mitre_coverage:{},top_indicators:[]};
+   else if(u.pathname==='/api/search'){
+     const q=u.searchParams.get('q');
+     if(q==='slow.example.invalid'){markSlow();await slowGate;}
+     result={detected_type:'domain',supported:true,stored:{id:'synthetic-id',defanged:q,risk_score:10,severity:'low',effective_confidence:20}};
+   }else {await route.fulfill({status:404,contentType:'application/json',body:'{"detail":"Unexpected mock request"}'});return;}
+   await route.fulfill({contentType:'application/json',body:JSON.stringify(result)});
+ });
+ try {
+   await apiPage.goto('http://127.0.0.1:'+server.address().port+'/app/static/index.html');
+   await apiPage.locator('#email').fill('test@example.invalid');
+   await apiPage.locator('#password').fill('synthetic-password');
+   await apiPage.locator('#login-btn').click();
+   await apiPage.locator('#app').waitFor({state:'visible'});
+   const search=apiPage.locator('#global-search'),results=apiPage.locator('#search-results');
+   await search.fill('slow.example.invalid');await search.press('Enter');await slowStarted;
+   await search.fill('fast.example.invalid');await search.press('Enter');
+   await results.getByText('fast.example.invalid',{exact:true}).waitFor();
+   const slowResponse=apiPage.waitForResponse(r=>r.url().includes('slow.example.invalid'));
+   releaseSlow();await (await slowResponse).finished();
+   // Let the response JSON and UI handlers settle on the next two frames.
+   await apiPage.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   assert.match(await results.innerText(),/fast\.example\.invalid/,'An older search must not replace the latest result');
+   await search.fill('edited.example.invalid');
+   assert.equal(await results.isVisible(),false,'Editing a query invalidates its previous actions');
+   assert.deepEqual(backendErrors,[],'Authenticated UI page errors');
+ }finally{releaseSlow();await apiContext.close();}
+ console.log('Authenticated dashboard search consistency checks passed.');
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}})().catch(e=>{console.error(e);process.exitCode=1;});
