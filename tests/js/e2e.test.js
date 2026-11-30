@@ -18,6 +18,15 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1500, height: 1000 } });
+  async function navigate(view) {
+    const button = page.locator('[data-v="' + view + '"]');
+    const menu = button.locator('xpath=ancestor::details[contains(@class,"nav-menu")][1]');
+    if (await menu.count()) {
+      const open = await menu.evaluate(el => el.open);
+      if (!open) await menu.locator('summary').click();
+    }
+    await button.click();
+  }
   page.setDefaultTimeout(6000);                 // fail fast instead of hanging
   page.on('dialog', d => d.accept().catch(() => {}));
   const jsErrors = [];
@@ -35,7 +44,7 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
   });
 
   await t('Overview shows an empty state before anything is analysed', async () => {
-    await page.click('[data-v="overview"]');
+    await navigate('overview');
     const txt = await page.textContent('#canvas');
     ok(/Nothing analysed yet/.test(txt), 'expected empty state, got: ' + txt.slice(0, 120));
     ok(!/\b\d{2,}\b/.test(await page.textContent('.empty')), 'empty state must not show fabricated numbers');
@@ -44,14 +53,14 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
   await t('Indicators, Alerts, Graph and Telemetry are all empty on first load', async () => {
     for (const [v, phrase] of [['indicators', 'No indicators stored'], ['alerts', 'No alerts'],
                                ['graph', 'No entities to graph'], ['telemetry', 'No telemetry parsed']]) {
-      await page.click(`[data-v="${v}"]`);
+      await navigate(v);
       const txt = await page.textContent('#canvas');
       ok(txt.includes(phrase), v + ' should show "' + phrase + '", got: ' + txt.slice(0, 100));
     }
   });
 
   await t('the worked example loads only when the analyst asks for it', async () => {
-    await page.click('[data-v="ingest"]');
+    await navigate('ingest');
     eq(await page.inputValue('#pasteBox'), '');
     await page.click('#loadSample');
     const v = await page.inputValue('#pasteBox');
@@ -85,7 +94,7 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
   });
 
   await t('Overview now reports real totals derived from that input', async () => {
-    await page.click('[data-v="overview"]');
+    await navigate('overview');
     await page.waitForTimeout(200);
     const txt = await page.textContent('#canvas');
     ok(!/Nothing analysed yet/.test(txt), 'overview should have data now');
@@ -96,7 +105,7 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
   });
 
   await t('the indicator table lists what was ingested', async () => {
-    await page.click('[data-v="indicators"]');
+    await navigate('indicators');
     await page.waitForTimeout(200);
     const rows = await page.$$('tbody tr[data-ioc]');
     ok(rows.length > 0, 'expected indicator rows');
@@ -127,7 +136,7 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
 
   await t('rules fired and produced alerts carrying their evidence', async () => {
     await page.click('[data-close]');
-    await page.click('[data-v="alerts"]');
+    await navigate('alerts');
     await page.waitForTimeout(300);
     const rows = await page.$$('tbody tr[data-alert]');
     ok(rows.length > 0, 'expected alerts from the shipped rules');
@@ -140,7 +149,7 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
 
   await t('brute force in the sample log is detected from real timestamps', async () => {
     await page.click('[data-close]');
-    await page.click('[data-v="telemetry"]');
+    await navigate('telemetry');
     await page.waitForTimeout(300);
     const txt = await page.textContent('#canvas');
     ok(/203\.0\.113\.9/.test(txt), 'expected the brute-forcing source');
@@ -154,7 +163,7 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
   });
 
   await t('the entity graph is built from observed relationships', async () => {
-    await page.click('[data-v="graph"]');
+    await navigate('graph');
     await page.waitForTimeout(300);
     const nodes = await page.$$('.gnode');
     const edges = await page.$$('.gedge');
@@ -170,7 +179,7 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
   });
 
   await t('ATT&CK counts come from alerts that actually fired', async () => {
-    await page.click('[data-v="attack"]');
+    await navigate('attack');
     await page.waitForTimeout(300);
     const cells = await page.$$eval('.tcell .tct', els => els.map(e => e.textContent));
     ok(cells.length > 0, 'expected technique cells');
@@ -178,7 +187,7 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
   });
 
   await t('an invalid rule expression is rejected with the parser message', async () => {
-    await page.click('[data-v="rules"]');
+    await navigate('rules');
     await page.waitForTimeout(200);
     await page.fill('#newExpr', 'dga > ');
     await page.waitForTimeout(200);
@@ -221,7 +230,7 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
   });
 
   await t('marking an indicator benign zeroes its score and drops its alerts', async () => {
-    await page.click('[data-v="indicators"]');
+    await navigate('indicators');
     await page.waitForTimeout(250);
     await page.click('tbody tr[data-ioc]');
     await page.waitForTimeout(350);
@@ -240,7 +249,7 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
   });
 
   await t('export builds a STIX 2.1 bundle from stored indicators', async () => {
-    await page.click('[data-v="export"]');
+    await navigate('export');
     await page.waitForTimeout(300);
     const txt = await page.textContent('#canvas');
     ok(/STIX 2\.1 bundle/.test(txt), 'expected the STIX option');
@@ -249,11 +258,11 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
   });
 
   await t('clearing the workspace returns every screen to empty', async () => {
-    await page.click('[data-v="workspace"]');
+    await navigate('workspace');
     await page.waitForTimeout(250);
     await page.click('#wipe');
     await page.waitForTimeout(500);
-    await page.click('[data-v="overview"]');
+    await navigate('overview');
     await page.waitForTimeout(250);
     ok(/Nothing analysed yet/.test(await page.textContent('#canvas')), 'overview should be empty again');
   });
@@ -266,21 +275,21 @@ function eq(a, b, m) { if (String(a) !== String(b)) throw new Error((m || '') + 
 
   // screenshots of the real, analyst-populated console
   try {
-  await page.click('[data-v="ingest"]');
+  await navigate('ingest');
   await page.click('#loadSample');
   await page.click('#runIngest');
   await page.waitForTimeout(700);
   await page.screenshot({ path: path.join(__dirname, 'shot-ingest.png') });
-  await page.click('[data-v="overview"]'); await page.waitForTimeout(500);
+  await navigate('overview'); await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(__dirname, 'shot-overview.png') });
-  await page.click('[data-v="indicators"]'); await page.waitForTimeout(300);
+  await navigate('indicators'); await page.waitForTimeout(300);
   await page.click('tbody tr[data-ioc*="kq7vbnxmzwrp"]').catch(() => page.click('tbody tr[data-ioc]'));
   await page.waitForTimeout(600);
   await page.screenshot({ path: path.join(__dirname, 'shot-ledger.png') });
   await page.click('[data-close]');
-  await page.click('[data-v="graph"]'); await page.waitForTimeout(500);
+  await navigate('graph'); await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(__dirname, 'shot-graph.png') });
-  await page.click('[data-v="rules"]'); await page.waitForTimeout(300);
+  await navigate('rules'); await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(__dirname, 'shot-rules.png') });
   } catch (e) { console.log('screenshot phase: ' + e.message.split('\n')[0]); }
 
