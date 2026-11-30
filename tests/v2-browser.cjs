@@ -37,11 +37,11 @@ assert.deepEqual(errors,[],'Unexpected page errors');await p.setViewportSize({wi
  const apiContext=await browser.newContext({viewport:{width:1440,height:900}});
  const apiPage=await apiContext.newPage();
  const backendErrors=[];apiPage.on('pageerror',e=>backendErrors.push(e.message));
- await apiPage.route('**/static/**',async route=>{
+ await apiPage.route(/\/static\/app\.(js|css)$/,async route=>{
    const file=new URL(route.request().url()).pathname;
    if(file==='/static/app.js'||file==='/static/app.css'){
      await route.fulfill({path:path.join(root,'app',file.slice(1)),contentType:file.endsWith('.js')?'application/javascript':'text/css'});
-   }else await route.abort();
+   }else await route.continue();
  });
  let releaseSlow,markSlow;
  const slowGate=new Promise(resolve=>{releaseSlow=resolve;});
@@ -65,7 +65,7 @@ assert.deepEqual(errors,[],'Unexpected page errors');await p.setViewportSize({wi
    await apiPage.locator('#login-btn').click();
    await apiPage.locator('#app').waitFor({state:'visible'});
    const search=apiPage.locator('#global-search'),results=apiPage.locator('#search-results');
-   await search.fill('slow.example.invalid');await search.press('Enter');await slowStarted;
+   await search.fill('slow.example.invalid');await search.press('Enter');await Promise.race([slowStarted,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(new Error('Slow mock search never started')),10000);timer.unref();})]);
    await search.fill('fast.example.invalid');await search.press('Enter');
    await results.getByText('fast.example.invalid',{exact:true}).waitFor();
    const slowResponse=apiPage.waitForResponse(r=>r.url().includes('slow.example.invalid'));
