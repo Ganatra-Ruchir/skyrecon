@@ -30,6 +30,7 @@
     document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
     document.querySelectorAll('.mode').forEach(x=>x.hidden=x.id!==b.dataset.mode);
   }));
+  if(location.hostname.endsWith('.vercel.app')){ $('staticNotice').hidden=false;$('login').hidden=true;document.querySelectorAll('.mode button').forEach(b=>{b.disabled=true;b.title='Requires the authenticated Python backend';});$('connection').textContent='Static demo · no live backend'; }
   $('motion').onclick=()=>{const paused=document.body.classList.toggle('paused');$('motion').textContent=paused?'Resume motion':'Pause motion';};
   $('login').onsubmit=async e=>{e.preventDefault();try{
     const data=await request('auth/login',{email:$('email').value,password:$('password').value,totp:$('totp').value||null},false);

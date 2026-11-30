@@ -19,5 +19,9 @@ await p.locator('#caseOwner').fill('Stale write');assert.match(await p.locator('
 await p.reload();await p.locator('[data-v="cases"]').click();assert.equal(await p.locator('[data-case]').count(),1);
 
 assert.doesNotMatch(await p.locator('body').innerText(),/[\u00c2\u00c3]|\u00e2[\u0080-\u00bf\u20ac\u2020\u20ac]/,'UTF-8 labels must render without mojibake');
+assert.equal(await p.locator('aside.side').count(),0);
+await p.locator('[data-v="ingest"]').click();await p.locator('#loadSample').click();await p.locator('#runIngest').click();await p.locator('#ingestResult .strip').waitFor();await p.locator('[data-v="overview"]').click();await p.locator('.strip .mt').first().waitFor();
+await p.locator('.nav-summary').filter({hasText:'Tools'}).click();await p.locator('[data-v="export"]').click();const exportButton=p.locator('[data-dl="ioc"]');if(await exportButton.count()){const exported=p.waitForEvent('download');await exportButton.click();assert.match((await exported).suggestedFilename(),/\.csv$/);}
+for(const width of [1440,768,390,320]){await p.setViewportSize({width,height:844});for(const v of ['ingest','overview','indicators','alerts','cases']){await p.locator('[data-v="'+v+'"]').click();assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'Overflow '+v+' at '+width);}}
 assert.deepEqual(errors,[],'Unexpected page errors');await p.setViewportSize({width:390,height:844});await p.waitForTimeout(200);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'Mobile horizontal overflow');console.log('V2 workflow, exports, reload behavior and mobile checks passed.');
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}})().catch(e=>{console.error(e);process.exitCode=1;});
