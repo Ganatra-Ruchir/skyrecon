@@ -327,7 +327,7 @@ const WS = { indicators:[], alerts:[], events:[], rules:S.DEFAULT_RULES.map(r=>(
 let DB=null, storeMode='local', dirty=false;
 
 function lsGet(k,d){ try{ const v=localStorage.getItem('skyrecon.'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }
-function lsSet(k,v){ try{ localStorage.setItem('skyrecon.'+k, JSON.stringify(v)); }catch(e){} }
+function lsSet(k,v){ try{ localStorage.setItem('skyrecon.'+k, JSON.stringify(v)); return true; }catch(e){ return false; } }
 
 async function initStore(){
   try { DB = await claude.use('db'); } catch(e){ DB=null; }
@@ -382,7 +382,7 @@ function persist(){
     if(storeMode==='cloud'&&DB){
       try{ await DB.doc('store/workspace').set(payload); }
       catch(e){ storeMode='local'; lsSet('workspace',payload); paintStore(); toast('Cloud store unavailable — saved in this browser'); }
-    } else lsSet('workspace',payload);
+    } else if(!lsSet('workspace',payload)){ toast('Browser storage is full or unavailable. Export a backup before closing.'); }
   },600);
 }
 
@@ -492,7 +492,7 @@ function buildNav(){
   const item=([k,l,ic])=>'<button type="button" class="nav-i'+(view===k?' on':'')+'" data-v="'+k+'" aria-current="'+(view===k?'page':'false')+'">'+svg(ic)+'<span>'+l+'</span>'+(counts[k]>0?'<span class="nav-c">'+counts[k]+'</span>':'')+'</button>';
   const menu=(label,items,extra='')=>'<details class="nav-menu"><summary class="nav-summary'+(items.some(x=>x[0]===view)?' on':'')+'">'+label+' <span aria-hidden="true">⌄</span></summary><div class="nav-pop">'+items.map(item).join('')+extra+'</div></details>';
   $('#nav').innerHTML=NAV[0][1].map(item).join('')+item(NAV[1][1][0])+menu('Investigate',NAV[1][1].slice(1))+menu('Tools',NAV[2][1],'<a class="nav-i" href="/assessment/assessment.html">Assessments ↗</a>');
-  $('.nav-i[data-v]').forEach(n=>n.onclick=()=>go(n.dataset.v));
+  $$('.nav-i[data-v]').forEach(n=>n.onclick=()=>go(n.dataset.v));
   $('#brandMark').innerHTML=logoSvg(28)+'<div><div class="brand-n">SkyRecon</div><div class="brand-s">Threat intelligence</div></div>';
   $('#brandMark').onclick=e=>{e.preventDefault();go('ingest');};
 }
@@ -841,7 +841,7 @@ V.export=()=>{
         <button class="btn" data-dl="ioc">Download .csv</button></div>
       <div class="list-row"><span class="lname2">Alerts CSV<div class="hint">${WS.alerts.length} rows with rule and evidence</div></span>
         <button class="btn" data-dl="alerts">Download .csv</button></div>
-      <div class="list-row"><span class="lname2">Full workspace<div class="hint">everything, re-importable JSON</div></span>
+      <div class="list-row"><span class="lname2">Full workspace<div class="hint">Workspace records in JSON format</div></span>
         <button class="btn" data-dl="workspace">Download .json</button></div>
       <div style="margin-top:12px;display:flex;gap:8px"><button class="btn gold" data-copy="stix">Copy STIX to clipboard</button>
         <button class="btn" data-copy="defanged">Copy defanged IOC list</button></div>
