@@ -264,18 +264,17 @@ textarea.paste::placeholder{color:#4a524d}
 </style>
 
 <div class="app">
-  <aside class="side">
-    <div class="brand" id="brandMark"></div>
-    <nav class="nav" id="nav"></nav>
-    <div class="side-f">
-      <div class="store-pill" id="storePill"><i class="dot off"></i><span>checking store…</span></div>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="brand" id="brandMark" href="#ingest" aria-label="SkyRecon home"></a>
+      <nav class="nav" id="nav" aria-label="Main navigation"></nav>
     </div>
-  </aside>
+  </header>
   <div class="main">
     <header class="top">
-      <a href="/assessment/assessment.html" style="color:#adf0bf;padding:10px">Assessments ↗</a>
-      <div><h1 id="ptitle">Ingest</h1><div class="sub" id="psub"></div></div>
+      <div class="page-heading"><h1 id="ptitle">Ingest</h1><div class="sub" id="psub"></div></div>
       <div class="top-r" id="topActions"></div>
+      <div class="store-pill" id="storePill"><i class="dot off"></i><span>Checking storage…</span></div>
     </header>
     <main class="canvas" id="canvas"></main>
   </div>
@@ -302,6 +301,11 @@ textarea.paste,.expr-in,.term,.kv div{background:#f7f9fc;border:1px solid var(--
 @media(max-width:1000px){.ing{grid-template-columns:1fr}}
 @media(max-width:900px){.app{grid-template-columns:58px minmax(0,1fr)}.side .brand{padding:14px 9px}.nav{padding:9px 5px}.nav-i{padding:11px 5px}.top{padding:12px}.canvas{padding:14px 12px 30px}}
 @media(max-width:560px){.pan-h{flex-wrap:wrap}.strip,.strip[style]{grid-template-columns:repeat(2,minmax(0,1fr))!important}.top-r{margin-left:0;flex-wrap:wrap}.mt{padding:10px}.mt-v{font-size:23px}.pan-b{padding:12px}.ledger .lname{width:95px}.gwrap svg{height:320px}.case-banner{padding:15px}.btn{padding:8px 10px}}
+
+/* Top navigation; no fixed side rails */
+.app{display:block;min-height:100vh}.appbar{position:sticky;top:0;z-index:35;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}.appbar-inner{max-width:1600px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 24px}.appbar .brand{border:0;padding:0;text-decoration:none;flex-shrink:0;gap:8px}.appbar .brand-n{color:var(--ink);font-size:18px;letter-spacing:-.045em}.appbar .brand-s{color:var(--faint);font-family:inherit;font-size:10px;letter-spacing:0}.appbar .nav{display:flex;align-items:center;justify-content:flex-end;gap:5px;padding:0;flex:0 1 auto;min-width:0}.appbar .nav-i,.nav-summary{display:flex;align-items:center;gap:6px;justify-content:center;background:transparent;border:1px solid transparent;color:var(--dim);padding:8px 10px;min-height:36px;border-radius:7px;font:600 12px/1.2 system-ui;white-space:nowrap;text-decoration:none;cursor:pointer}.appbar .nav-i span:not(.nav-c){display:inline}.appbar .nav-i:hover,.nav-summary:hover{background:#edf5f6;color:var(--ink)}.appbar .nav-i.on,.nav-summary.on{background:#e0f0f1;color:#075e65;border-color:#c8e2e3}.appbar .nav-i.on::before{display:none}.appbar .nav-i.on svg{color:var(--hot)}.appbar .nav-c{color:var(--hot);font-size:10px;margin:0}.nav-menu{position:relative}.nav-summary{list-style:none}.nav-summary::-webkit-details-marker{display:none}.nav-pop{position:absolute;right:0;top:calc(100% + 6px);width:190px;display:grid;gap:3px;background:white;padding:5px;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #18324c16;z-index:40}.nav-pop .nav-i{justify-content:flex-start;width:100%}.nav-menu:not([open]) .nav-pop{display:none}.top{position:static;background:transparent;box-shadow:none;border:0;padding:18px 24px 0;max-width:1600px;width:100%;margin:0 auto;gap:10px}.top h1{font-size:25px;line-height:1.2;letter-spacing:-.04em}.top .sub{font-size:12px}.page-heading{min-width:0;flex:1}.top-r{margin:0}.top .store-pill{color:var(--faint);padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:#fff}.canvas{max-width:1600px;padding:16px 24px 28px;margin:0 auto}.ing{grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr)}textarea.paste{min-height:230px}.pan,.strip{box-shadow:none}.mt-v{font-variant-numeric:tabular-nums}.mt-s{font-family:inherit}.pan-h{padding:11px 14px}.pan-b{padding:14px}.empty{padding:25px 16px}.gwrap svg{max-height:440px}.nav-summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.6}
+@media(max-width:960px){.appbar-inner{flex-wrap:wrap;gap:6px;padding:10px 16px}.appbar .nav{flex:1 0 100%;justify-content:flex-start;flex-wrap:wrap}.ing{grid-template-columns:1fr}.top,.canvas{padding-left:16px;padding-right:16px}}
+@media(max-width:520px){.appbar{position:static}.appbar-inner{padding:10px 12px}.appbar .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.appbar .nav-i,.nav-summary{width:100%;min-height:44px;white-space:normal;font-size:11px;padding:6px 4px;gap:4px}.nav-pop{width:170px;right:0}.nav-menu:nth-last-child(2) .nav-pop{right:auto;left:0}.top{padding:12px 12px 0}.top h1{font-size:22px}.top-r{flex-wrap:wrap}.top .store-pill{font-size:10px}.canvas{padding:12px}.btn{min-height:40px}.ing .seg{flex-wrap:wrap}.ing .seg b{padding:7px}.mt-l{font-size:9px}.case-actions input,.case-actions select{min-width:0}.ledger .lr{flex-wrap:wrap}.gwrap svg{height:300px}}
 </style>
 <script>/*__CASES__*/</script>
 <script>/*__ENGINE__*/</script>
@@ -467,8 +471,8 @@ const NAV=[
 ];
 const META={
  cases:['Case desk','Local investigation records, evidence links and handovers'],
- ingest:['Ingest','Paste a threat report, an IOC list or raw logs — everything downstream is computed from it'],
- overview:['Overview','Live totals for the indicators and alerts in this workspace'],
+ ingest:['Ingest','Analyse threat reports, indicators and logs'],
+ overview:['Overview','Workspace activity and risk distribution'],
  indicators:['Indicators','Every indicator you have ingested, with the arithmetic behind its score'],
  alerts:['Alerts','Raised by detection rules evaluating your data — nothing is pre-seeded'],
  graph:['Entity graph','Relationships observed in what you ingested'],
@@ -481,22 +485,19 @@ const META={
 let view='ingest', selNode=null;
 
 function buildNav(){
-  const counts={indicators:WS.indicators.length,alerts:WS.alerts.length,
-                telemetry:WS.events.length,rules:WS.rules.filter(r=>r.enabled).length};
-  $('#nav').innerHTML=NAV.map(([g,items])=>'<div class="nav-g">'+g+'</div>'+items.map(([k,l,ic])=>{
-    const c=counts[k];
-    const crit=k==='alerts'&&WS.alerts.some(a=>a.severity==='critical');
-    return '<div role="button" tabindex="0" class="nav-i'+(view===k?' on':'')+'" data-v="'+k+'" title="'+esc(l)+'" aria-label="'+esc(l)+'" aria-current="'+(view===k?'page':'false')+'">'+svg(ic)+'<span>'+l+'</span>'+
-      (c!=null&&c>0?'<span class="nav-c'+(crit?' hot':'')+'">'+c+'</span>':'')+'</div>';
-  }).join('')).join('');
-  $$('.nav-i').forEach(n=>{n.onclick=()=>go(n.dataset.v);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(n.dataset.v);}};});
-  $('#brandMark').innerHTML=logoSvg(28)+'<div><div class="brand-n">SKYRECON</div><div class="brand-s">THREAT OPS</div></div>';
+  const counts={indicators:WS.indicators.length,alerts:WS.alerts.length,telemetry:WS.events.length,rules:WS.rules.filter(r=>r.enabled).length};
+  const item=([k,l,ic])=>'<button type="button" class="nav-i'+(view===k?' on':'')+'" data-v="'+k+'" aria-current="'+(view===k?'page':'false')+'">'+svg(ic)+'<span>'+l+'</span>'+(counts[k]>0?'<span class="nav-c">'+counts[k]+'</span>':'')+'</button>';
+  const menu=(label,items,extra='')=>'<details class="nav-menu"><summary class="nav-summary'+(items.some(x=>x[0]===view)?' on':'')+'">'+label+' <span aria-hidden="true">⌄</span></summary><div class="nav-pop">'+items.map(item).join('')+extra+'</div></details>';
+  $('#nav').innerHTML=NAV[0][1].map(item).join('')+menu('Investigate',NAV[1][1])+menu('Tools',NAV[2][1],'<a class="nav-i" href="/assessment/assessment.html">Assessments ↗</a>');
+  $('.nav-i[data-v]').forEach(n=>n.onclick=()=>go(n.dataset.v));
+  $('#brandMark').innerHTML=logoSvg(28)+'<div><div class="brand-n">SkyRecon</div><div class="brand-s">Threat intelligence</div></div>';
+  $('#brandMark').onclick=e=>{e.preventDefault();go('ingest');};
 }
-function go(v){ view=v; render(); }
+function go(v){ if(!META[v])return;view=v;render();window.scrollTo({top:0,behavior:'instant'}); }
 function render(){
   buildNav(); paintStore();
   $('#ptitle').textContent=META[view][0];
-  $('#psub').textContent='· '+META[view][1];
+  $('#psub').textContent=META[view][1];
   $('#topActions').innerHTML = WS.indicators.length||WS.events.length
     ? '<button class="btn sm" id="reRun">Re-run rules</button><button class="btn sm" id="quickIngest">+ Ingest</button>'
     : '';
@@ -537,9 +538,9 @@ Private RFC1918 addresses, documentation ranges and known-benign domains are fil
     </div>
     <div>
       <div class="pan"><div class="pan-h"><h3>What this does</h3></div><div class="pan-b mini-doc">
-        <p>Text is refanged, then indicators are extracted with typed patterns and validated — a TLD that does not exist is not a domain, and <code>report.pdf</code> never becomes one.</p>
-        <p>Each survivor is scored from measurable properties: Shannon entropy, natural-bigram share, TLD abuse weighting, credential-theft vocabulary, homograph characters, URL shape. Every point of the score is itemised.</p>
-        <p>Log lines in the same paste are parsed separately, and behavioural findings — brute force in a real 4-minute window, transfers above a z-score of 3 — come from statistics over <em>your</em> data, not a fixed baseline.</p>
+        <p>Extract and validate indicators from source text.</p>
+        <p>Review explainable risk scores and their contributing factors.</p>
+        <p>Parse logs and detect behaviour using statistics calculated from your data.</p>
       </div></div>
       <div style="height:12px"></div>
       <div class="pan"><div class="pan-h"><h3>Recent ingests</h3><span class="hint">${WS.ingests.length}</span></div>
